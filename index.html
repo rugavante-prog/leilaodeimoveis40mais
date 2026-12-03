@@ -127,10 +127,8 @@ footer{background:var(--foot);color:var(--foot-fg);text-align:center;font-size:1
   .timer b{font-size:48px}
 }
 </style>
-<!-- Meta Pixel Code: cole o ID entre as aspas -->
+<!-- Meta Pixel Code -->
 <script>
-var PIXEL_ID='';
-if(/^\d+$/.test(PIXEL_ID)){
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -139,10 +137,12 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', PIXEL_ID);
+fbq('init', '1574194567807548');
 fbq('track', 'PageView');
-}
 </script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1574194567807548&ev=PageView&noscript=1"
+/></noscript>
 <!-- End Meta Pixel Code -->
 <script>
 function redirectWithParams(destination) {
@@ -159,7 +159,7 @@ window.location.href = destination + currentParams;
 }
 window.redirectWithParams = redirectWithParams;
 </script>
-<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer ></script>
 </head>
 <body>
 
@@ -376,7 +376,7 @@ function tick(){var n=new Date(),end=new Date(n);end.setHours(23,59,59,999);if(e
 tick();setInterval(tick,1000);
 
 /* Checkout: só "QUERO O KIT BÁSICO" vai pro Básico; todos os outros vão pro Completo. Repassa UTMs. */
-document.querySelectorAll("a.checkout").forEach(function(a){var p=a.dataset.plan==="basico"?"basico":"completo";if(CHECKOUT[p])a.setAttribute("href",CHECKOUT[p]);a.addEventListener("click",function(ev){var d=CHECKOUT[p];if(!d)return;ev.preventDefault();try{fbq("track","InitiateCheckout",{value:VALOR[p],currency:"BRL"})}catch(_){}(window.redirectWithParams||function(u){location.href=u})(d)})});
+document.querySelectorAll("a.checkout").forEach(function(a){var p=a.dataset.plan==="basico"?"basico":"completo";a.addEventListener("click",function(ev){var d=CHECKOUT[p];if(!d)return;ev.preventDefault();try{fbq("track","InitiateCheckout",{value:VALOR[p],currency:"BRL"})}catch(_){}redirectWithParams(d)})});
 })();
 </script>
 </body>
